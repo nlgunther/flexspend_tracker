@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flextrack"
+version = "0.1.0"
+description = "FSA/HSA receipt and reimbursement tracker"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pymupdf>=1.23",   # PDF text extraction (fitz)
+]
+
+[project.optional-dependencies]
+# Python < 3.11 needs tomli for TOML parsing (3.11+ has tomllib in stdlib)
+py310 = ["tomli>=2.0"]
+
+[project.scripts]
+ft = "flextrack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flextrack*"]
+
+[tool.pytest.ini_options]
+# Tell pytest exactly where tests live, so running `pytest` from the project
+# root always works regardless of which directory you're in.
+testpaths = ["tests"]
+# importlib mode avoids the "attempted relative import beyond top-level package"
+# error that occurs when test files land outside the package directory.
